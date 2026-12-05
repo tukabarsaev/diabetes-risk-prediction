@@ -25,7 +25,7 @@ with st.form("diabetes_form"):
 
     with col1:
         age = st.number_input("Возраст, лет", min_value=18, max_value=100, value=45)
-        bmi = st.number_input("Индекс массы тела (BMI)", min_value=10.0, max_value=60.0, value=26.5, step=0.1)
+        bmi = st.number_input("Индекс массы тела", min_value=10.0, max_value=60.0, value=26.5, step=0.1)
         waist = st.number_input("Окружность талии, см", min_value=40, max_value=200, value=84)
         sex = st.selectbox("Пол", options=[0, 1])
         edu = st.selectbox("Уровень образования", options=[1, 2, 3, 4, 5, 6], index=4)
@@ -33,10 +33,10 @@ with st.form("diabetes_form"):
 
     with col2:
         labor = st.selectbox("Трудовой статус", options=[1, 2, 3, 4, 6, 7, 8, 9, 10], index=1)
-        smoking = st.selectbox("Курение", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        alcohol = st.selectbox("Алкоголь", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        inactivity = st.selectbox("Низкая физическая активность", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        salt = st.selectbox("Высокое потребление соли", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
+        smoking = st.selectbox("Курение", options=[0, 1], format_func=lambda x: "Да" if x == 1 else "Нет")
+        alcohol = st.selectbox("Алкоголь", options=[0, 1], format_func=lambda x: "Да" if x == 1 else "Нет")
+        inactivity = st.selectbox("Низкая физическая активность", options=[0, 1], format_func=lambda x: "Да" if x == 1 else "Нет")
+        salt = st.selectbox("Высокое потребление соли", options=[0, 1], format_func=lambda x: "Да" if x == 1 else "Нет")
 
     submitted = st.form_submit_button("Рассчитать риск")
 
@@ -67,3 +67,6 @@ if submitted:
         st.error("Высокий риск диабета (класс 1). Рекомендуется консультация врача и дообследование.")
     else:
         st.success("Низкий риск диабета (класс 0).")
+
+st.divider()
+st.caption("Created by Tugelzhan - 04.12.26")
