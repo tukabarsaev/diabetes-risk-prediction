@@ -24,19 +24,19 @@ with st.form("diabetes_form"):
     col1, col2 = st.columns(2)
 
     with col1:
-        age = st.number_input("Возраст (Age), лет", min_value=18, max_value=100, value=45)
+        age = st.number_input("Возраст, лет", min_value=18, max_value=100, value=45)
         bmi = st.number_input("Индекс массы тела (BMI)", min_value=10.0, max_value=60.0, value=26.5, step=0.1)
-        waist = st.number_input("Окружность талии (Waist_circumference), см", min_value=40, max_value=200, value=84)
-        sex = st.selectbox("Пол (Sex, код из датасета)", options=[0, 1])
-        edu = st.selectbox("Уровень образования (Education_level)", options=[1, 2, 3, 4, 5, 6], index=4)
-        marital = st.selectbox("Семейное положение (Marital_status)", options=[1, 2, 3, 4, 5], index=1)
+        waist = st.number_input("Окружность талии, см", min_value=40, max_value=200, value=84)
+        sex = st.selectbox("Пол", options=[0, 1])
+        edu = st.selectbox("Уровень образования", options=[1, 2, 3, 4, 5, 6], index=4)
+        marital = st.selectbox("Семейное положение", options=[1, 2, 3, 4, 5], index=1)
 
     with col2:
-        labor = st.selectbox("Трудовой статус (Labor_status)", options=[1, 2, 3, 4, 6, 7, 8, 9, 10], index=1)
-        smoking = st.selectbox("Курение (Smoking)", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        alcohol = st.selectbox("Алкоголь (Alcohol_drinking)", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        inactivity = st.selectbox("Низкая физическая активность (Physical_inactivity)", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
-        salt = st.selectbox("Высокое потребление соли (High_salt_intake)", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
+        labor = st.selectbox("Трудовой статус", options=[1, 2, 3, 4, 6, 7, 8, 9, 10], index=1)
+        smoking = st.selectbox("Курение", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
+        alcohol = st.selectbox("Алкоголь", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
+        inactivity = st.selectbox("Низкая физическая активность", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
+        salt = st.selectbox("Высокое потребление соли", options=[0, 1], format_func=lambda x: "Да (1)" if x == 1 else "Нет (0)")
 
     submitted = st.form_submit_button("Рассчитать риск")
 
